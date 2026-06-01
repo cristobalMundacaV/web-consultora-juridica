@@ -34,16 +34,16 @@ function SeccionServicio() {
   }, []);
 
   return (
-    <section id="servicios" className="bg-slate-50 py-20 md:py-24">
+    <section id="servicios" className="bg-[#F8F3EC] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <TituloSeccion
-          subtitulo="Nuestros servicios"
-          titulo="Soluciones pensadas para empresas que quieren crecer"
-          descripcion="Diseñamos experiencias web corporativas modernas, claras y orientadas a resultados, con una base técnica sólida y fácil de escalar."
+          subtitulo="Servicios jurídicos"
+          titulo="Acompañamiento legal para instituciones, colegios y empresas"
+          descripcion="Entregamos asesoría especializada en materias laborales, administrativas e investigaciones internas, con un enfoque profesional, reservado y orientado a entregar claridad en cada etapa del proceso."
         />
 
         {cargando && (
-          <p className="text-center text-slate-500">Cargando servicios...</p>
+          <p className="text-center text-[#6B4A2D]">Cargando servicios...</p>
         )}
 
         {error && (
@@ -57,7 +57,7 @@ function SeccionServicio() {
             }`}
             style={
               usaAnchoCompleto
-                ? { '--carousel-edge-color': '#f8fafc' }
+                ? { '--carousel-edge-color': '#F8F3EC' }
                 : undefined
             }
           >

@@ -1,13 +1,13 @@
-import api from './api';
+import api, { extraerLista } from './api';
 
 export const getProyectos = async () => {
     const response = await api.get('/proyectos/');
-    return response.data;
+    return extraerLista(response.data);
 };
 
 export const getProyectosDestacados = async () => {
     const response = await api.get('/proyectos/destacados/');
-    return response.data;
+    return extraerLista(response.data);
 };
 
 export const obtenerDetalleProyecto = async (slug) => {

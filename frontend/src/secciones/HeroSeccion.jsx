@@ -30,11 +30,11 @@ function HeroSeccion({ perfil, cargando }) {
   return (
     <section
       id="inicio"
-      className="relative w-full overflow-hidden bg-slate-950 text-white"
+      className="relative w-full overflow-hidden bg-[#3B2416] text-[#FFFFFF]"
     >
       <div className="absolute inset-0">
         {cargando ? (
-          <div className="h-full w-full bg-slate-900" />
+          <div className="h-full w-full bg-[#4A2F1D]" />
         ) : urlImagenHero ? (
           <img
             src={urlImagenHero}
@@ -42,29 +42,29 @@ function HeroSeccion({ perfil, cargando }) {
             className="h-full w-full object-cover object-center"
           />
         ) : (
-          <div className="h-full w-full bg-slate-900" />
+          <div className="h-full w-full bg-[#4A2F1D]" />
         )}
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-slate-950/35" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2A170E]/95 via-[#3B2416]/80 to-[#6B4A2D]/30" />
 
       <div className="relative mx-auto flex min-h-[auto] max-w-7xl items-center px-6 py-16 md:min-h-[calc(100vh-80px)] md:py-20">
         <div className="max-w-3xl">
           {cargando ? (
             <div className="animate-pulse">
-              <div className="mb-4 h-4 w-40 rounded bg-slate-700/80" />
-              <div className="h-12 w-full max-w-xl rounded bg-slate-700/80 md:h-16" />
-              <div className="mt-4 h-12 w-5/6 rounded bg-slate-800/80 md:h-16" />
-              <div className="mt-6 h-5 w-full max-w-2xl rounded bg-slate-700/80" />
-              <div className="mt-3 h-5 w-4/5 rounded bg-slate-800/80" />
+              <div className="mb-4 h-4 w-40 rounded bg-[#6B4A2D]/80" />
+              <div className="h-12 w-full max-w-xl rounded bg-[#6B4A2D]/80 md:h-16" />
+              <div className="mt-4 h-12 w-5/6 rounded bg-[#3B2416]/80 md:h-16" />
+              <div className="mt-6 h-5 w-full max-w-2xl rounded bg-[#6B4A2D]/80" />
+              <div className="mt-3 h-5 w-4/5 rounded bg-[#3B2416]/80" />
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-                <div className="h-12 w-44 rounded-full bg-slate-700/80" />
-                <div className="h-12 w-40 rounded-full bg-slate-800/80" />
+                <div className="h-12 w-44 rounded-full bg-[#6B4A2D]/80" />
+                <div className="h-12 w-40 rounded-full bg-[#3B2416]/80" />
               </div>
             </div>
           ) : (
             <>
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-slate-200 sm:text-sm">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#E5D8C8] sm:text-sm">
                 {perfil?.rubro || 'RUBRO NO CONFIGURADO'}
               </p>
 
@@ -72,7 +72,7 @@ function HeroSeccion({ perfil, cargando }) {
                 {perfil?.titulo_hero || 'Título no configurado'}
               </h1>
 
-              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
+              <p className="mt-6 max-w-2xl text-base leading-8 text-[#F8F3EC] sm:text-lg">
                 {perfil?.subtitulo_hero || 'Subtítulo no configurado'}
               </p>
 
@@ -80,7 +80,7 @@ function HeroSeccion({ perfil, cargando }) {
                 <button
                   type="button"
                   onClick={handleIrAContacto}
-                  className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200 sm:w-auto"
+                  className="rounded-full bg-[#FFFFFF] px-6 py-3 text-sm font-semibold text-[#3B2416] transition hover:bg-[#E5D8C8] sm:w-auto"
                 >
                   Solicitar cotización
                 </button>
@@ -88,7 +88,7 @@ function HeroSeccion({ perfil, cargando }) {
                 <button
                   type="button"
                   onClick={handleIrAServicios}
-                  className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
+                  className="rounded-full border border-[#FFFFFF]/40 px-6 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#FFFFFF]/10 sm:w-auto"
                 >
                   Ver servicios
                 </button>

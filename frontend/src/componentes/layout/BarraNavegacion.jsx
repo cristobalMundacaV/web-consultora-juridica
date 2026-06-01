@@ -40,7 +40,7 @@ function Navbar({ perfil, cargando = false }) {
 
     return (
     <>
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-[#E5D8C8] bg-[#FFFFFF]/80 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <button
             type="button"
@@ -48,7 +48,7 @@ function Navbar({ perfil, cargando = false }) {
             className="flex items-center gap-3 text-left"
           >
             {cargando ? (
-              <div className="h-12 w-12 animate-pulse rounded-xl bg-slate-200" />
+              <div className="h-12 w-12 animate-pulse rounded-xl bg-[#E5D8C8]" />
             ) : (
               <>
                 {urlLogo && (
@@ -66,7 +66,7 @@ function Navbar({ perfil, cargando = false }) {
             <button
               type="button"
               onClick={handleIrAInicio}
-              className="text-sm font-medium text-slate-600 transition hover:text-slate-900"
+              className="text-sm font-medium text-[#6B4A2D] transition hover:text-[#1F1A17]"
             >
               Inicio
             </button>
@@ -74,7 +74,7 @@ function Navbar({ perfil, cargando = false }) {
             <button
               type="button"
               onClick={handleIrAServicios}
-              className="text-sm font-medium text-slate-600 transition hover:text-slate-900"
+              className="text-sm font-medium text-[#6B4A2D] transition hover:text-[#1F1A17]"
             >
               Servicios
             </button>
@@ -82,7 +82,7 @@ function Navbar({ perfil, cargando = false }) {
             <button
               type="button"
               onClick={handleIrAContacto}
-              className="text-sm font-medium text-slate-600 transition hover:text-slate-900"
+              className="text-sm font-medium text-[#6B4A2D] transition hover:text-[#1F1A17]"
             >
               Contacto
             </button>
@@ -92,7 +92,7 @@ function Navbar({ perfil, cargando = false }) {
             <button
               type="button"
               onClick={handleIrAContacto}
-              className="rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-slate-700"
+              className="rounded-full bg-[#3B2416] px-5 py-2 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#6B4A2D]"
             >
               Cotizar
             </button>
@@ -101,7 +101,7 @@ function Navbar({ perfil, cargando = false }) {
           <button
             type="button"
             onClick={() => setMenuAbierto(true)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:bg-slate-50 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E5D8C8] bg-[#FFFFFF] text-[#1F1A17] shadow-sm transition hover:bg-[#F8F3EC] md:hidden"
             aria-label="Abrir menu"
           >
             <Menu className="h-5 w-5" />
@@ -113,7 +113,7 @@ function Navbar({ perfil, cargando = false }) {
         {menuAbierto && (
           <div className="fixed inset-0 z-[100] md:hidden">
             <motion.div
-              className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#2A170E]/50 backdrop-blur-sm"
               onClick={() => setMenuAbierto(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -122,13 +122,13 @@ function Navbar({ perfil, cargando = false }) {
             />
 
             <motion.div
-              className="absolute right-0 top-0 h-full w-[85%] max-w-sm bg-white shadow-2xl"
+              className="absolute right-0 top-0 h-full w-[85%] max-w-sm bg-[#FFFFFF] shadow-2xl"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+              <div className="flex items-center justify-between border-b border-[#E5D8C8] px-6 py-5">
                 <div className="flex items-center gap-3">
                   {urlLogo && !cargando ? (
                     <img
@@ -137,14 +137,14 @@ function Navbar({ perfil, cargando = false }) {
                       className="h-10 w-auto object-contain"
                     />
                   ) : (
-                    <div className="h-10 w-10 rounded-lg bg-slate-200" />
+                    <div className="h-10 w-10 rounded-lg bg-[#E5D8C8]" />
                   )}
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setMenuAbierto(false)}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-900 transition hover:bg-slate-50"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E5D8C8] text-[#1F1A17] transition hover:bg-[#F8F3EC]"
                   aria-label="Cerrar menú"
                 >
                   <X className="h-5 w-5" />
@@ -162,7 +162,7 @@ function Navbar({ perfil, cargando = false }) {
                   <button
                     type="button"
                     onClick={handleIrAInicio}
-                    className="block w-full rounded-2xl bg-slate-50 px-4 py-4 text-left text-base font-semibold text-slate-900 transition hover:bg-slate-100"
+                    className="block w-full rounded-2xl bg-[#F8F3EC] px-4 py-4 text-left text-base font-semibold text-[#1F1A17] transition hover:bg-[#E5D8C8]"
                   >
                     Inicio
                   </button>
@@ -170,7 +170,7 @@ function Navbar({ perfil, cargando = false }) {
                   <button
                     type="button"
                     onClick={handleIrAServicios}
-                    className="block w-full rounded-2xl bg-slate-50 px-4 py-4 text-left text-base font-semibold text-slate-900 transition hover:bg-slate-100"
+                    className="block w-full rounded-2xl bg-[#F8F3EC] px-4 py-4 text-left text-base font-semibold text-[#1F1A17] transition hover:bg-[#E5D8C8]"
                   >
                     Servicios
                   </button>
@@ -178,7 +178,7 @@ function Navbar({ perfil, cargando = false }) {
                   <button
                     type="button"
                     onClick={handleIrAContacto}
-                    className="block w-full rounded-2xl bg-slate-50 px-4 py-4 text-left text-base font-semibold text-slate-900 transition hover:bg-slate-100"
+                    className="block w-full rounded-2xl bg-[#F8F3EC] px-4 py-4 text-left text-base font-semibold text-[#1F1A17] transition hover:bg-[#E5D8C8]"
                   >
                     Contacto
                   </button>
@@ -188,12 +188,12 @@ function Navbar({ perfil, cargando = false }) {
                   <button
                     type="button"
                     onClick={handleIrAContacto}
-                    className="w-full rounded-2xl bg-slate-900 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-700"
+                    className="w-full rounded-2xl bg-[#3B2416] px-5 py-4 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#6B4A2D]"
                   >
                     Solicitar cotización
                   </button>
 
-                  <p className="text-sm leading-7 text-slate-500">
+                  <p className="text-sm leading-7 text-[#6B4A2D]">
                     Hablemos de tu proyecto y construyamos una presencia digital sólida,
                     moderna y administrable.
                   </p>

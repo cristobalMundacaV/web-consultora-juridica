@@ -47,7 +47,7 @@ const [error, setError] = useState('');
 
     if (cargando) {
     return (
-        <div className="flex min-h-screen items-center justify-center text-slate-500">
+        <div className="flex min-h-screen items-center justify-center text-[#6B4A2D]">
         Cargando servicio...
         </div>
     );
@@ -56,11 +56,11 @@ const [error, setError] = useState('');
     if (error || !servicio) {
     return (
         <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
-        <h1 className="text-3xl font-bold text-slate-900">Servicio no encontrado</h1>
-        <p className="text-slate-500">{error || 'No pudimos encontrar este servicio.'}</p>
+        <h1 className="text-3xl font-bold text-[#1F1A17]">Servicio no encontrado</h1>
+        <p className="text-[#6B4A2D]">{error || 'No pudimos encontrar este servicio.'}</p>
         <Link
             to="/"
-            className="rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
+            className="rounded-full bg-[#3B2416] px-6 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#6B4A2D]"
         >
             Volver al inicio
         </Link>
@@ -69,19 +69,19 @@ const [error, setError] = useState('');
     }
 
     return (
-    <div className="min-h-screen bg-white text-slate-900">
-        <section className="bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#1F1A17]">
+        <section className="bg-[#3B2416] text-[#FFFFFF]">
         <RevealOnScroll className="mx-auto max-w-[96rem] px-6 py-20 sm:px-8 lg:px-12">
             <Link
             to="/"
-            className="mb-8 inline-block text-sm font-medium text-slate-300 transition hover:text-white"
+            className="mb-8 inline-block text-sm font-medium text-[#E5D8C8] transition hover:text-[#FFFFFF]"
             >
             ← Volver
             </Link>
 
             <div className="grid items-center gap-12 md:grid-cols-2">
             <RevealOnScroll delay={0.06}>
-                <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
+                <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#B98A4A]">
                 Servicio
                 </p>
 
@@ -89,7 +89,7 @@ const [error, setError] = useState('');
                 {servicio.titulo}
                 </h1>
 
-                <div className="mt-6 text-lg leading-8 text-slate-300">
+                <div className="mt-6 text-lg leading-8 text-[#E5D8C8]">
                 <p>
                     {servicio.descripcion_completa || servicio.descripcion_corta}
                 </p>
@@ -98,7 +98,7 @@ const [error, setError] = useState('');
 
             {urlImagen && (
                 <RevealOnScroll delay={0.12}>
-                <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-2xl">
+                <div className="overflow-hidden rounded-3xl border border-[#E5D8C8]/20 bg-[#FFFFFF]/5 shadow-2xl">
                 <img
                     src={urlImagen}
                     alt={servicio.titulo}
@@ -117,8 +117,8 @@ const [error, setError] = useState('');
         />
 
         <RevealOnScroll className="px-6 py-24">
-        <div className="mx-auto max-w-5xl rounded-[2rem] bg-slate-950 px-8 py-14 text-center text-white shadow-2xl md:px-12">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
+        <div className="mx-auto max-w-5xl rounded-[2rem] bg-[#3B2416] px-8 py-14 text-center text-[#FFFFFF] shadow-2xl md:px-12">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#B98A4A]">
             Sigamos avanzando
             </p>
 
@@ -126,7 +126,7 @@ const [error, setError] = useState('');
             ¿Te interesa este servicio para tu negocio?
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#E5D8C8]">
             Podemos ayudarte a desarrollar una solución moderna, profesional y administrable,
             pensada para mostrar valor real y ayudarte a crecer digitalmente.
             </p>
@@ -134,14 +134,14 @@ const [error, setError] = useState('');
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
                 to="/contacto"
-                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
+                className="rounded-full bg-[#FFFFFF] px-6 py-3 text-sm font-semibold text-[#3B2416] transition hover:bg-[#E5D8C8]"
             >
                 Solicitar cotización
             </Link>
 
             <Link
                 to="/"
-                className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="rounded-full border border-[#FFFFFF]/20 px-6 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#FFFFFF]/10"
             >
                 Volver al inicio
             </Link>

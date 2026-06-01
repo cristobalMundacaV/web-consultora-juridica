@@ -67,16 +67,16 @@ function SeccionProyectos() {
   }, []);
 
   return (
-    <section className="bg-white py-20 md:py-24">
+    <section className="bg-[#FFFFFF] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <TituloSeccion
-          subtitulo="Proyectos"
-          titulo="Resultados reales que reflejan nuestra forma de trabajar"
-          descripcion="Explora algunos de los proyectos desarrollados, donde aplicamos diseño moderno, rendimiento y soluciones pensadas para cada tipo de negocio."
+          subtitulo="Metodología"
+          titulo="Una forma de trabajo clara, ordenada y confidencial"
+          descripcion="Abordamos cada caso con responsabilidad técnica, levantamiento de antecedentes, análisis jurídico y acompañamiento profesional para que cada institución pueda tomar decisiones con mayor seguridad."
         />
 
         {cargando && (
-          <p className="text-center text-slate-500">Cargando proyectos...</p>
+          <p className="text-center text-[#6B4A2D]">Cargando proyectos...</p>
         )}
 
         {error && (
@@ -84,7 +84,7 @@ function SeccionProyectos() {
         )}
 
         {!cargando && !error && proyectos.length === 0 && (
-          <p className="text-center text-slate-500">
+          <p className="text-center text-[#6B4A2D]">
             Aun no hay proyectos cargados.
           </p>
         )}
@@ -96,7 +96,7 @@ function SeccionProyectos() {
             }`}
             style={
               usaAnchoCompleto
-                ? { '--carousel-edge-color': '#ffffff' }
+                ? { '--carousel-edge-color': '#FFFFFF' }
                 : undefined
             }
           >

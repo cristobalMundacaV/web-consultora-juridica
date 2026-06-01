@@ -9,9 +9,4 @@ class Migration(migrations.Migration):
         ('core', '0005_remove_perfilempresa_favicon'),
     ]
 
-    operations = [
-        migrations.RemoveField(
-            model_name='perfilempresa',
-            name='favicon',
-        ),
-    ]
+    operations = []
