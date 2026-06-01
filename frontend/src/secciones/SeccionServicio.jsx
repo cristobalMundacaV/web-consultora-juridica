@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination } from 'swiper/modules';
+import { Pagination } from 'swiper/modules';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
 import TituloSeccion from '../componentes/ui/TituloSeccion';
 import ServicioCard from '../componentes/ui/ServicioCard';
 import { obtenerServicios } from '../services/serviciosService';
 
 import 'swiper/css';
-import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import '../styles/swiper-carousel.css';
 
@@ -14,8 +15,37 @@ function SeccionServicio() {
   const [servicios, setServicios] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
-  const puedeUsarLoop = servicios.length > 1;
-  const usaAnchoCompleto = servicios.length > 3;
+
+  const swiperRef = useRef(null);
+  const animandoRef = useRef(false);
+
+  const puedeNavegar = servicios.length > 1;
+
+  const irASlide = (direccion) => {
+    const swiper = swiperRef.current;
+
+    if (!swiper || servicios.length <= 1 || animandoRef.current) {
+      return;
+    }
+
+    animandoRef.current = true;
+
+    if (direccion === 'next') {
+      if (swiper.isEnd) {
+        swiper.slideTo(0, 500);
+      } else {
+        swiper.slideNext(500);
+      }
+    } else if (swiper.isBeginning) {
+      swiper.slideTo(Math.max(servicios.length - 1, 0), 500);
+    } else {
+      swiper.slidePrev(500);
+    }
+
+    setTimeout(() => {
+      animandoRef.current = false;
+    }, 520);
+  };
 
   useEffect(() => {
     const cargarServicios = async () => {
@@ -43,62 +73,76 @@ function SeccionServicio() {
         />
 
         {cargando && (
-          <p className="text-center text-[#6B4A2D]">Cargando servicios...</p>
+          <p className="mt-10 text-center text-[#6B4A2D]">
+            Cargando servicios...
+          </p>
         )}
 
         {error && (
-          <p className="text-center text-red-500">{error}</p>
+          <p className="mt-10 text-center text-red-600">
+            {error}
+          </p>
+        )}
+
+        {!cargando && !error && servicios.length === 0 && (
+          <p className="mt-10 text-center text-[#6B4A2D]">
+            Aún no hay servicios cargados.
+          </p>
         )}
 
         {!cargando && !error && servicios.length > 0 && (
-          <div
-            className={`relative ${
-              usaAnchoCompleto ? 'swiper-carousel-full-width' : ''
-            }`}
-            style={
-              usaAnchoCompleto
-                ? { '--carousel-edge-color': '#F8F3EC' }
-                : undefined
-            }
-          >
+          <div className="carousel-legal-shell mt-12">
+            {puedeNavegar && (
+              <div className="carousel-legal-controls">
+                <button
+                  type="button"
+                  onClick={() => irASlide('prev')}
+                  className="carousel-nav-button carousel-nav-prev"
+                  aria-label="Ver servicio anterior"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => irASlide('next')}
+                  className="carousel-nav-button carousel-nav-next"
+                  aria-label="Ver siguiente servicio"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+            )}
+
             <Swiper
-              modules={[Navigation, Pagination]}
-              navigation
-              loop={puedeUsarLoop}
-              loopedSlides={1}
-              loopAdditionalSlides={1}
-              centeredSlides={false}
+              modules={[Pagination]}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
               pagination={{ clickable: true }}
+              slidesPerView={1}
               spaceBetween={20}
-              slidesPerView={usaAnchoCompleto ? 'auto' : 1}
-              breakpoints={
-                usaAnchoCompleto
-                  ? undefined
-                  : {
-                      640: {
-                        slidesPerView: 1,
-                        spaceBetween: 20,
-                      },
-                      768: {
-                        slidesPerView: 2,
-                        spaceBetween: 24,
-                      },
-                      1200: {
-                        slidesPerView: 3,
-                        spaceBetween: 24,
-                      },
-                    }
-              }
-              className="servicios-swiper h-full pb-14"
+              speed={500}
+              watchOverflow
+              className="carousel-legal-swiper servicios-swiper"
+              breakpoints={{
+                640: {
+                  slidesPerView: 2,
+                  spaceBetween: 20,
+                },
+                1024: {
+                  slidesPerView: 3,
+                  spaceBetween: 24,
+                },
+                1280: {
+                  slidesPerView: 4,
+                  spaceBetween: 28,
+                },
+              }}
             >
               {servicios.map((servicio) => (
-                <SwiperSlide
-                  key={servicio.id}
-                  className={`h-auto flex ${
-                    usaAnchoCompleto ? 'swiper-carousel-slide-fixed' : ''
-                  }`}
-                >
-                  <div className="h-full w-full px-1 pb-2">
+                <SwiperSlide key={servicio.id}>
+                  <div className="h-full w-full">
                     <ServicioCard servicio={servicio} />
                   </div>
                 </SwiperSlide>

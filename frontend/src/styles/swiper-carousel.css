@@ -1,197 +1,118 @@
-.servicios-swiper,
-.testimonios-swiper {
-  --swiper-navigation-size: 10px;
-  padding-left: 4px;
-  padding-right: 4px;
-  padding-bottom: 50px;
-}
-
-.swiper-carousel-full-width {
-  --carousel-edge-color: #ffffff;
-  --carousel-side-space: clamp(56px, 5vw, 96px);
+.carousel-legal-shell {
   position: relative;
-  max-width: none;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding-left: var(--carousel-side-space);
-  padding-right: var(--carousel-side-space);
-}
-
-.swiper-carousel-full-width::before,
-.swiper-carousel-full-width::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 50px;
-  z-index: 5;
-  width: var(--carousel-side-space);
-  pointer-events: none;
-}
-
-.swiper-carousel-full-width::before {
-  left: 0;
-  background: linear-gradient(to right, var(--carousel-edge-color), transparent);
-}
-
-.swiper-carousel-full-width::after {
-  right: 0;
-  background: linear-gradient(to left, var(--carousel-edge-color), transparent);
-}
-
-.swiper-carousel-full-width .swiper-carousel-slide-fixed {
-  width: min(410px, calc(100vw - 32px));
-}
-
-.swiper-carousel-full-width .servicios-swiper,
-.swiper-carousel-full-width .testimonios-swiper {
+  width: 100%;
+  max-width: 100%;
   overflow: visible;
 }
 
-.swiper-carousel-full-width .swiper-wrapper {
-  justify-content: flex-start;
+.carousel-legal-swiper {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 4px 2px 58px;
 }
 
-.swiper-carousel-full-width .swiper-slide {
-  transition: opacity 260ms ease, transform 260ms ease;
+.carousel-legal-swiper .swiper-wrapper {
+  align-items: stretch;
 }
 
-.proyectos-swiper-controls .carousel-nav-button {
-  position: absolute;
-  top: 50%;
-  z-index: 30;
+.carousel-legal-swiper .swiper-slide {
   display: flex;
-  height: 44px;
-  width: 44px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  border: 1px solid rgba(229, 216, 200, 0.9);
-  background: rgba(255, 255, 255, 0.92);
-  color: #6b4a2d;
-  box-shadow: 0 10px 30px rgba(59, 36, 22, 0.12);
-  backdrop-filter: blur(8px);
-  transform: translateY(-50%);
+  height: auto;
 }
 
-.proyectos-swiper-controls .carousel-nav-button:hover {
-  background: #ffffff;
-}
-
-.proyectos-swiper-controls .carousel-nav-prev {
-  left: 12px;
-}
-
-.proyectos-swiper-controls .carousel-nav-next {
-  right: 12px;
-}
-
-@media (min-width: 640px) {
-  .swiper-carousel-full-width {
-    --carousel-side-space: clamp(72px, 6vw, 128px);
-  }
-}
-
-.servicios-swiper .swiper-button-prev,
-.servicios-swiper .swiper-button-next,
-.testimonios-swiper .swiper-button-prev,
-.testimonios-swiper .swiper-button-next {
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 10px 30px rgba(59, 36, 22, 0.12);
-  border: 1px solid rgba(229, 216, 200, 0.9);
-  backdrop-filter: blur(8px);
-  color: transparent;
+.carousel-legal-swiper .swiper-slide > div {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
+  width: 100%;
+  height: auto;
 }
 
-.swiper-carousel-full-width .swiper-button-prev,
-.swiper-carousel-full-width .swiper-button-next {
-  z-index: 30;
+.carousel-legal-swiper .swiper-pagination {
+  bottom: 12px !important;
 }
 
-.servicios-swiper .swiper-button-prev::after,
-.servicios-swiper .swiper-button-next::after,
-.testimonios-swiper .swiper-button-prev::after,
-.testimonios-swiper .swiper-button-next::after {
-  content: "" !important;
-  width: 11px;
-  height: 11px;
-  border-top: 2.5px solid #6b4a2d;
-  border-right: 2.5px solid #6b4a2d;
-  font-family: inherit;
-  font-size: 0 !important;
-  line-height: 0;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-}
-
-.servicios-swiper .swiper-button-prev::after,
-.testimonios-swiper .swiper-button-prev::after {
-  transform: translate(-50%, -50%) rotate(-135deg);
-}
-
-.servicios-swiper .swiper-button-next::after,
-.testimonios-swiper .swiper-button-next::after {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.servicios-swiper .swiper-button-prev,
-.testimonios-swiper .swiper-button-prev {
-  left: 12px;
-}
-
-.servicios-swiper .swiper-button-next,
-.testimonios-swiper .swiper-button-next {
-  right: 12px;
-}
-
-.swiper-carousel-full-width .swiper-button-prev {
-  left: 16px;
-}
-
-.swiper-carousel-full-width .swiper-button-next {
-  right: 16px;
-}
-
-.servicios-swiper .swiper-pagination,
-.testimonios-swiper .swiper-pagination {
-  position: absolute;
-  bottom: 10px !important;
-}
-
-.servicios-swiper .swiper-pagination-bullet,
-.testimonios-swiper .swiper-pagination-bullet {
+.carousel-legal-swiper .swiper-pagination-bullet {
   width: 9px;
   height: 9px;
   background: #e5d8c8;
   opacity: 1;
 }
 
-.servicios-swiper .swiper-pagination-bullet-active,
-.testimonios-swiper .swiper-pagination-bullet-active {
+.carousel-legal-swiper .swiper-pagination-bullet-active {
   background: #6b4a2d;
 }
 
-@media (max-width: 767px) {
-  .servicios-swiper .swiper-button-prev,
-  .servicios-swiper .swiper-button-next,
-  .testimonios-swiper .swiper-button-prev,
-  .testimonios-swiper .swiper-button-next {
-    display: none !important;
+.carousel-legal-controls {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+}
+
+.carousel-nav-button {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  height: 46px;
+  width: 46px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid #e5d8c8;
+  background: rgba(255, 255, 255, 0.96);
+  color: #6b4a2d;
+  box-shadow: 0 16px 35px rgba(59, 36, 22, 0.14);
+  backdrop-filter: blur(10px);
+  transform: translateY(-50%);
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.carousel-nav-button:hover {
+  background: #3b2416;
+  color: #ffffff;
+  box-shadow: 0 20px 45px rgba(59, 36, 22, 0.22);
+  transform: translateY(-50%) scale(1.04);
+}
+
+.carousel-nav-button:active {
+  transform: translateY(-50%) scale(0.97);
+}
+
+.carousel-nav-prev {
+  left: -24px;
+}
+
+.carousel-nav-next {
+  right: -24px;
+}
+
+@media (min-width: 1280px) {
+  .carousel-nav-prev {
+    left: -58px;
   }
 
-  .servicios-swiper,
-  .testimonios-swiper {
-    padding-bottom: 44px;
+  .carousel-nav-next {
+    right: -58px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .carousel-legal-controls {
+    display: none;
   }
 
-  .proyectos-swiper-controls .carousel-nav-button {
-    display: none !important;
+  .carousel-legal-swiper {
+    padding-bottom: 52px;
+  }
+}
+
+@media (max-width: 640px) {
+  .carousel-legal-swiper {
+    padding-inline: 0;
   }
 }
