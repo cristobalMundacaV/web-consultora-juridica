@@ -82,7 +82,7 @@ function HeroSeccion({ perfil, cargando }) {
                   onClick={handleIrAContacto}
                   className="rounded-full bg-[#FFFFFF] px-6 py-3 text-sm font-semibold text-[#3B2416] transition hover:bg-[#E5D8C8] sm:w-auto"
                 >
-                  Solicitar cotización
+                  Solicitar orientación
                 </button>
 
                 <button

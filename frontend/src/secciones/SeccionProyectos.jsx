@@ -22,7 +22,7 @@ function SeccionProyectos() {
   const swiperRef = useRef(null);
   const animandoRef = useRef(false);
   const puedeUsarLoop = proyectos.length > 1;
-  const usaAnchoCompleto = proyectos.length > 3;
+  const usaAnchoCompleto = false;
 
   const irAProyecto = (direccion) => {
     const swiper = swiperRef.current;
@@ -57,7 +57,7 @@ function SeccionProyectos() {
         }
       } catch (err) {
         console.error(err);
-        setError('No se pudieron cargar los proyectos.');
+        setError('No se pudo cargar la metodología.');
       } finally {
         setCargando(false);
       }
@@ -67,7 +67,7 @@ function SeccionProyectos() {
   }, []);
 
   return (
-    <section className="bg-[#FFFFFF] py-20 md:py-24">
+    <section className="bg-[#F8F3EC] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <TituloSeccion
           subtitulo="Metodología"
@@ -76,7 +76,7 @@ function SeccionProyectos() {
         />
 
         {cargando && (
-          <p className="text-center text-[#6B4A2D]">Cargando proyectos...</p>
+          <p className="text-center text-[#6B4A2D]">Cargando metodología...</p>
         )}
 
         {error && (
@@ -85,7 +85,7 @@ function SeccionProyectos() {
 
         {!cargando && !error && proyectos.length === 0 && (
           <p className="text-center text-[#6B4A2D]">
-            Aun no hay proyectos cargados.
+            Aún no hay información de metodología cargada.
           </p>
         )}
 
@@ -96,7 +96,7 @@ function SeccionProyectos() {
             }`}
             style={
               usaAnchoCompleto
-                ? { '--carousel-edge-color': '#FFFFFF' }
+                ? { '--carousel-edge-color': '#F8F3EC' }
                 : undefined
             }
           >
@@ -105,7 +105,7 @@ function SeccionProyectos() {
                 type="button"
                 onClick={() => irAProyecto('prev')}
                 className="carousel-nav-button carousel-nav-prev"
-                aria-label="Ver proyecto anterior"
+                aria-label="Ver metodología anterior"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -114,7 +114,7 @@ function SeccionProyectos() {
                 type="button"
                 onClick={() => irAProyecto('next')}
                 className="carousel-nav-button carousel-nav-next"
-                aria-label="Ver siguiente proyecto"
+                aria-label="Ver siguiente metodología"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

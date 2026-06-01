@@ -44,16 +44,16 @@ function SeccionTestimonios() {
   }, []);
 
   return (
-    <section className="bg-white py-20 md:py-24">
+    <section className="bg-[#F8F3EC] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <TituloSeccion
           subtitulo="Testimonios"
           titulo="La confianza de nuestros clientes respalda nuestro trabajo"
-          descripcion="Cada proyecto es una oportunidad para crear experiencias digitales solidas, modernas y orientadas a resultados reales."
+          descripcion="Cada caso requiere escucha, análisis técnico y acompañamiento profesional para entregar orientación clara y responsable."
         />
 
         {cargando && (
-          <p className="text-center text-slate-500">Cargando testimonios...</p>
+          <p className="text-center text-[#6B4A2D]">Cargando testimonios...</p>
         )}
 
         {error && (
@@ -61,7 +61,7 @@ function SeccionTestimonios() {
         )}
 
         {!cargando && !error && testimonios.length === 0 && (
-          <p className="text-center text-slate-500">
+          <p className="text-center text-[#6B4A2D]">
             Aun no hay testimonios cargados.
           </p>
         )}
@@ -73,7 +73,7 @@ function SeccionTestimonios() {
             }`}
             style={
               usaAnchoCompleto
-                ? { '--carousel-edge-color': '#ffffff' }
+                ? { '--carousel-edge-color': '#F8F3EC' }
                 : undefined
             }
           >

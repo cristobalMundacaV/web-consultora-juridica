@@ -49,12 +49,6 @@ function ProyectoCard({ proyecto }) {
           <span className="inline-flex w-fit rounded-full bg-[#F8F3EC] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#6B4A2D]">
             {proyecto.tipo_proyecto}
           </span>
-
-          {proyecto.destacado && (
-            <span className="inline-flex rounded-full bg-[#B98A4A]/15 px-3 py-1 text-xs font-semibold text-[#6B4A2D]">
-              Destacado
-            </span>
-          )}
         </div>
 
         <h3 className="text-xl font-semibold tracking-tight text-[#1F1A17]">
@@ -77,7 +71,7 @@ function ProyectoCard({ proyecto }) {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B98A4A]">
-                Tecnologias
+                Enfoque
               </p>
               <p className="text-sm text-[#6B4A2D]">
                 {proyecto.tecnologias}
@@ -86,12 +80,12 @@ function ProyectoCard({ proyecto }) {
           </div>
         )}
 
-        <div className="mt-auto flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div className="mt-auto flex flex-col items-end gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
           <Link
             to={`/proyectos/${proyecto.slug}`}
             className="inline-flex w-full items-center justify-center rounded-full bg-[#3B2416] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#6B4A2D] sm:w-auto"
           >
-            Ver detalles
+            Ver detalle
           </Link>
 
           {proyecto.url_proyecto && (

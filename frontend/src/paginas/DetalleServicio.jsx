@@ -123,12 +123,11 @@ const [error, setError] = useState('');
             </p>
 
             <h2 className="text-3xl font-bold leading-tight md:text-4xl">
-            ¿Te interesa este servicio para tu negocio?
+            ¿Necesita este servicio para su institución?
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#E5D8C8]">
-            Podemos ayudarte a desarrollar una solución moderna, profesional y administrable,
-            pensada para mostrar valor real y ayudarte a crecer digitalmente.
+            Podemos acompañarle con una asesoría jurídica clara, confidencial y especializada, orientada a entregar respaldo en cada etapa del proceso.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -136,7 +135,7 @@ const [error, setError] = useState('');
                 to="/contacto"
                 className="rounded-full bg-[#FFFFFF] px-6 py-3 text-sm font-semibold text-[#3B2416] transition hover:bg-[#E5D8C8]"
             >
-                Solicitar cotización
+                Solicitar orientación
             </Link>
 
             <Link

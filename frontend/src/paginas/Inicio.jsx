@@ -5,6 +5,7 @@ import Footer from '../componentes/layout/Footer';
 import { obtenerPerfilEmpresa } from '../services/coreService';
 import SeccionProyectos from '../secciones/SeccionProyectos';
 import SeccionServicio from '../secciones/SeccionServicio';
+import SeccionQuienesSomos from '../secciones/SeccionQuienesSomos';
 
 function Inicio() {
     const [perfil, setPerfil] = useState(null);
@@ -28,12 +29,13 @@ function Inicio() {
     }, []);
 
 return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-[#F8F3EC] text-[#1F1A17]">
         <Navbar perfil={perfil} cargando={cargandoPerfil} />
         <main>
         <HeroSeccion perfil={perfil} cargando={cargandoPerfil} error={errorPerfil} />
         <SeccionServicio />
         <SeccionProyectos />
+        <SeccionQuienesSomos />
         </main>
         <Footer perfil={perfil} cargando={cargandoPerfil} />
     </div>

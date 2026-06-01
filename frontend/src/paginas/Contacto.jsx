@@ -85,7 +85,7 @@ function Contacto() {
 
       ocultarToast();
       if (respuesta?.correo_enviado === false) {
-        mostrarError(respuesta.mensaje || 'Tu mensaje se guardo, pero no se pudieron enviar los correos.');
+        mostrarError(respuesta.mensaje || 'Su mensaje se guardó, pero no se pudieron enviar los correos.');
       } else {
         mostrarExito(respuesta?.mensaje || 'Mensaje enviado correctamente.');
         setForm({
@@ -139,7 +139,7 @@ function Contacto() {
                       Correo
                     </p>
                     <p className="mt-2 break-words text-lg leading-8 text-[#FFFFFF]">
-                      {perfil?.correo || 'contacto@tusitio.cl'}
+                      {perfil?.correo || 'Correo por definir'}
                     </p>
                   </div>
 

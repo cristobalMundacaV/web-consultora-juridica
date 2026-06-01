@@ -65,10 +65,10 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  border: 1px solid rgba(229, 216, 200, 0.9);
   background: rgba(255, 255, 255, 0.92);
-  color: #2563eb;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  color: #6b4a2d;
+  box-shadow: 0 10px 30px rgba(59, 36, 22, 0.12);
   backdrop-filter: blur(8px);
   transform: translateY(-50%);
 }
@@ -99,8 +99,8 @@
   height: 44px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 10px 30px rgba(59, 36, 22, 0.12);
+  border: 1px solid rgba(229, 216, 200, 0.9);
   backdrop-filter: blur(8px);
   color: transparent;
   display: flex;
@@ -121,8 +121,8 @@
   content: "" !important;
   width: 11px;
   height: 11px;
-  border-top: 2.5px solid #2563eb;
-  border-right: 2.5px solid #2563eb;
+  border-top: 2.5px solid #6b4a2d;
+  border-right: 2.5px solid #6b4a2d;
   font-family: inherit;
   font-size: 0 !important;
   line-height: 0;
@@ -169,13 +169,13 @@
 .testimonios-swiper .swiper-pagination-bullet {
   width: 9px;
   height: 9px;
-  background: #cbd5e1;
+  background: #e5d8c8;
   opacity: 1;
 }
 
 .servicios-swiper .swiper-pagination-bullet-active,
 .testimonios-swiper .swiper-pagination-bullet-active {
-  background: #2563eb;
+  background: #6b4a2d;
 }
 
 @media (max-width: 767px) {

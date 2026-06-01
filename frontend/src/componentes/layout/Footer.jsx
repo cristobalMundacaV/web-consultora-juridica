@@ -7,8 +7,8 @@ function Footer({ perfil, cargando = false }) {
     ? ''
     : perfil?.subtitulo_hero ||
       'Asesoría jurídica especializada para instituciones, colegios y empresas.';
-  const correo = cargando ? '' : perfil?.correo || 'contacto@tusitio.cl';
-  const telefono = cargando ? '' : perfil?.telefono || '+56 9 1234 5678';
+  const correo = cargando ? '' : perfil?.correo || 'Correo por definir';
+  const telefono = cargando ? '' : perfil?.telefono || 'Teléfono por definir';
 
   const mapaUrl = direccion
     ? `https://www.google.com/maps?q=${encodeURIComponent(direccion)}&output=embed`

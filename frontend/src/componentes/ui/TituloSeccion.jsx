@@ -10,17 +10,17 @@ function TituloSeccion({ subtitulo, titulo, descripcion }) {
             transition={{ duration: 0.6, ease: 'easeOut' }}
         >
             {subtitulo && (
-                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#B98A4A]">
                     {subtitulo}
                 </p>
             )}
 
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#1F1A17] md:text-4xl">
                 {titulo}
             </h2>
 
             {descripcion && (
-                <p className="mt-4 text-base leading-7 text-slate-600">
+                <p className="mt-4 text-base leading-7 text-[#6B4A2D]">
                     {descripcion}
                 </p>
             )}

@@ -38,10 +38,29 @@ function Navbar({ perfil, cargando = false }) {
     setMenuAbierto(false);
     };
 
+    const handleIrAQuienesSomos = () => {
+    if (window.location.pathname !== '/') {
+        goTo('/');
+        setTimeout(() => {
+        document.getElementById('quienes-somos')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+        });
+        }, 150);
+    } else {
+        document.getElementById('quienes-somos')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+        });
+    }
+
+    setMenuAbierto(false);
+    };
+
     return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[#E5D8C8] bg-[#FFFFFF]/80 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <header className="sticky top-0 z-50 border-b border-[#E5D8C8] bg-[#F8F3EC]/90 backdrop-blur">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <button
             type="button"
             onClick={handleIrAInicio}
@@ -62,7 +81,7 @@ function Navbar({ perfil, cargando = false }) {
             )}
           </button>
 
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 md:flex">
             <button
               type="button"
               onClick={handleIrAInicio}
@@ -81,20 +100,30 @@ function Navbar({ perfil, cargando = false }) {
 
             <button
               type="button"
+              onClick={handleIrAQuienesSomos}
+              className="text-sm font-medium text-[#6B4A2D] transition hover:text-[#1F1A17]"
+            >
+              Quiénes somos
+            </button>
+
+            <button
+              type="button"
               onClick={handleIrAContacto}
               className="text-sm font-medium text-[#6B4A2D] transition hover:text-[#1F1A17]"
             >
               Contacto
             </button>
+
+
           </nav>
 
-          <div className="hidden md:block">
+          <div className="ml-auto hidden md:block">
             <button
               type="button"
               onClick={handleIrAContacto}
               className="rounded-full bg-[#3B2416] px-5 py-2 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#6B4A2D]"
             >
-              Cotizar
+              Agendar reunión
             </button>
           </div>
 
@@ -182,6 +211,14 @@ function Navbar({ perfil, cargando = false }) {
                   >
                     Contacto
                   </button>
+
+                  <button
+                    type="button"
+                    onClick={handleIrAQuienesSomos}
+                    className="block w-full rounded-2xl bg-[#F8F3EC] px-4 py-4 text-left text-base font-semibold text-[#1F1A17] transition hover:bg-[#E5D8C8]"
+                  >
+                    Quiénes somos
+                  </button>
                 </nav>
 
                 <div className="space-y-4">
@@ -190,12 +227,11 @@ function Navbar({ perfil, cargando = false }) {
                     onClick={handleIrAContacto}
                     className="w-full rounded-2xl bg-[#3B2416] px-5 py-4 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#6B4A2D]"
                   >
-                    Solicitar cotización
+                    Solicitar contacto
                   </button>
 
                   <p className="text-sm leading-7 text-[#6B4A2D]">
-                    Hablemos de tu proyecto y construyamos una presencia digital sólida,
-                    moderna y administrable.
+                    Hablemos de su caso o requerimiento institucional y orientemos el siguiente paso con claridad.
                   </p>
                 </div>
               </motion.div>

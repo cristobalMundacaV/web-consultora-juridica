@@ -45,7 +45,7 @@ function ServicioCard({ servicio }) {
             to={`/servicios/${servicio.slug}`}
             className="text-sm font-semibold text-[#3B2416] transition group-hover:text-[#B98A4A]"
           >
-            Conocer más
+            Ver servicio
           </Link>
 
           <Link
